@@ -30,31 +30,24 @@ $appartements = [
     ],
 ];
 
-$sqlImm = "insert into Immobilier (Proprietaire, Localite, Surface, NbPieces, DomaineUsage)
-           values (:prop, :loc, :surf, :nbp, :dom)";
-$sqlApp = "insert into Appartement (Reference, SurfaceEspaceCommun)
-           values (:ref, :sec)";
-
-$stmtImm = $pdo->prepare($sqlImm);
-$stmtApp = $pdo->prepare($sqlApp);
-
 foreach ($appartements as $a) {
 
-    $stmtImm->execute([
-        ':prop' => $a['proprietaire'],
-        ':loc'  => $a['localite'],
-        ':surf' => $a['surface'],
-        ':nbp'  => $a['nbPieces'],
-        ':dom'  => $a['domaineUsage'],
-    ]);
+    $pro  = $a['proprietaire'];
+    $loc  = $a['localite'];
+    $surf = $a['surface'];
+    $nbp  = $a['nbPieces'];
+    $dom  = $a['domaineUsage'];
+    $sec  = $a['surfaceEspaceCommun'];
 
+    $sqlImm = "insert into Immobilier (Proprietaire, Localite, Surface, NbPieces, DomaineUsage)
+               values ('$pro', '$loc', $surf, $nbp, '$dom')";
+    $pdo->exec($sqlImm);
 
     $ref = $pdo->lastInsertId();
 
-    $stmtApp->execute([
-        ':ref' => $ref,
-        ':sec' => $a['surfaceEspaceCommun'],
-    ]);
+    $sqlApp = "insert into Appartement (Reference, SurfaceEspaceCommun)
+               values ($ref, $sec)";
+    $pdo->exec($sqlApp);
 }
 
 echo "Tables remplies avec des donnees fictives.";

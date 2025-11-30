@@ -3,7 +3,7 @@ require_once 'config.php';
 require_once 'CRUDAppartement.php';
 
 
-$ref = (int) $_GET['ref'];
+$ref =$_GET['ref'];
 
 $crud = new CRUDAppartement();
 $crud->SupprimerApp($ref);

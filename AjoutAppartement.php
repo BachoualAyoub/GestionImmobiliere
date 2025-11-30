@@ -3,12 +3,12 @@ require_once 'config.php';
 require_once 'appartement.php';
 require_once 'CRUDAppartement.php';
 
-$pro = $_POST['pro'] ?? '';
-$loc = $_POST['loc'] ?? '';
-$sur = $_POST['sur'] ?? '';
-$nbp = $_POST['nbp'] ?? '';
-$dom = $_POST['dom'] ?? '';
-$sec = $_POST['sec'] ?? '';
+$pro = $_POST['pro'];
+$loc = $_POST['loc'];
+$sur = $_POST['sur'];
+$nbp = $_POST['nbp'];
+$dom = $_POST['dom'];
+$sec = $_POST['sec'];
 
 $appartement = new Appartement(null, $pro, $loc, $sur, $nbp, $dom, $sec);
 $crudApp = new CRUDAppartement();
